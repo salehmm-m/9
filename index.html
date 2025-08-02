@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ماشین‌حساب انتخاب چیلر</title>
+
+  <style>
+    body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #007bff;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        input[type="number"],
+        select {
+            width: calc(100% - 20px);
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 25px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        #result {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #e9f7ef;
+            border-left: 5px solid #28a745;
+            border-radius: 5px;
+            font-size: 1.1em;
+            color: #333;
+        }
+        #result strong {
+            color: #1a6d32;
+        }
+        ul {
+            list-style-type: disc;
+            padding-right: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+  </style>
+
+  
+</head>
+<body>
+  <div class="container">
+        <h1>ماشین‌حساب انتخاب چیلر</h1>
+        <form id="chillerForm">
+            <div class="form-group">
+                <label for="totalCoolingCapacity">ظرفیت سرمایشی کل مورد نیاز (تن تبرید):</label>
+                <input type="number" id="totalCoolingCapacity" placeholder="مثال: 50" min="1" step="0.1" required>
+            </div>
+            <div class="form-group">
+                <label for="chillerTypePreference">نوع چیلر ترجیحی:</label>
+                <select id="chillerTypePreference" required>
+                    <option value="فرقی_نمیکند">فرقی نمی‌کند</option>
+                    <option value="تراکمی_هواخنک">تراکمی هواخنک (Air-cooled)</option>
+                    <option value="تراکمی_آبخنک">تراکمی آب‌خنک (Water-cooled)</option>
+                    <option value="جذبی">جذبی (Absorption)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="powerSource">منبع تغذیه اصلی:</label>
+                <select id="powerSource" required>
+                    <option value="برق">برق</option>
+                    <option value="گاز">گاز</option>
+                    <option value="بخار_آب">بخار آب</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="waterTemp">دمای آب سرد خروجی مورد نیاز (°C):</label>
+                <input type="number" id="waterTemp" placeholder="مثال: 7" min="4" max="15" required>
+            </div>
+            <button type="submit">پیشنهاد چیلر</button>
+        </form>
+        <div id="result" style="display:none;">
+            <h2>پیشنهاد چیلر:</h2>
+            <ul id="chillerSuggestion"></ul>
+            <p><strong>نکته:</strong> این یک پیشنهاد اولیه است. برای انتخاب و طراحی دقیق‌تر سیستم چیلر، مشاوره با مهندسین تاسیسات متخصص و بررسی دقیق شرایط پروژه (مانند فضای موجود، دسترسی به آب و برق، هزینه‌های انرژی محلی) الزامی است.</p>
+        </div>
+    </div>
+
+  <script>
+    document.getElementById('chillerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const totalCoolingCapacity = parseFloat(document.getElementById('totalCoolingCapacity').value);
+            const chillerTypePreference = document.getElementById('chillerTypePreference').value;
+            const powerSource = document.getElementById('powerSource').value;
+            const waterTemp = parseFloat(document.getElementById('waterTemp').value);
+
+            let suggestions = [];
+
+            // Illustrative Chiller data (real data varies widely by manufacturer)
+            const chillerModels = [
+                { type: 'تراکمی هواخنک', capacityMin: 5, capacityMax: 500, power: 'برق', efficiency: 'متوسط_تا_بالا', complexity: 'متوسط', suitableTemp: [5, 12] },
+                { type: 'تراکمی آب‌خنک', capacityMin: 50, capacityMax: 2000, power: 'برق', efficiency: 'بالا', complexity: 'زیاد', suitableTemp: [4, 8] },
+                { type: 'جذبی (شعله مستقیم)', capacityMin: 50, capacityMax: 1000, power: 'گاز', efficiency: 'متوسط', complexity: 'زیاد', suitableTemp: [7, 10] },
+                { type: 'جذبی (بخار آب)', capacityMin: 100, capacityMax: 5000, power: 'بخار_آب', efficiency: 'متوسط_تا_بالا', complexity: 'زیاد', suitableTemp: [7, 10] },
+            ];
+
+            let filteredModels = chillerModels.filter(model => {
+                let capacityMatch = (totalCoolingCapacity >= model.capacityMin && totalCoolingCapacity <= model.capacityMax);
+                let typeMatch = (chillerTypePreference === 'فرقی_نمیکند' || model.type.includes(chillerTypePreference.replace('_', ' ')));
+                let powerMatch = (model.power === powerSource);
+                let tempMatch = (waterTemp >= model.suitableTemp[0] && waterTemp <= model.suitableTemp[1]);
+                
+                return capacityMatch && typeMatch && powerMatch && tempMatch;
+            });
+
+            if (filteredModels.length === 0) {
+                suggestions.push('<li>هیچ چیلری با معیارهای شما مطابقت نداشت. لطفاً ورودی‌ها را تغییر دهید یا با متخصص مشورت کنید.</li>');
+            } else {
+                filteredModels.forEach(model => {
+                    suggestions.push(`
+                        <li>
+                            <strong>نوع چیلر:</strong> ${model.type}<br>
+                            <strong>ظرفیت پیشنهادی:</strong> تقریباً ${totalCoolingCapacity.toFixed(1)} تن تبرید<br>
+                            <strong>منبع تغذیه:</strong> ${model.power}<br>
+                            <strong>بازدهی انرژی:</strong> ${model.efficiency}<br>
+                            <strong>پیچیدگی نصب/نگهداری:</strong> ${model.complexity}
+                        </li>
+                    `);
+                });
+            }
+
+            document.getElementById('chillerSuggestion').innerHTML = suggestions.join('');
+            document.getElementById('result').style.display = 'block';
+        });
+  </script>
+</body>
+</html>
